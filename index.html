@@ -1,13 +1,492 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <title>Meine erste Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Academy</title>
+<style>
+:root {
+  --bg:#0b1020;
+  --panel:#141c30;
+  --panel2:#1b2740;
+  --text:#edf2ff;
+  --muted:#91a0bb;
+  --accent:#8b7cff;
+  --green:#50d6a0;
+  --border:#293650;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,Arial,sans-serif;
+}
+header {
+  height:68px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:#10172a;
+}
+.logo {font-weight:800;font-size:21px}
+.logo span {color:var(--accent)}
+.tag {color:var(--green);font-size:12px}
+.layout {
+  display:grid;
+  grid-template-columns:235px 1fr;
+  min-height:calc(100vh - 68px);
+}
+aside {
+  padding:25px 16px;
+  border-right:1px solid var(--border);
+  background:#10172a;
+}
+aside h3 {
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+  margin:10px 12px 14px;
+}
+.lesson {
+  display:block;
+  width:100%;
+  text-align:left;
+  background:none;
+  color:var(--muted);
+  border:0;
+  padding:13px;
+  border-radius:9px;
+  cursor:pointer;
+  font-size:14px;
+  margin:3px 0;
+}
+.lesson:hover,.lesson.active {
+  background:var(--panel2);
+  color:white;
+}
+.lesson.active {border-left:3px solid var(--accent)}
+main {padding:35px 5%;max-width:1250px;width:100%;margin:auto}
+.eyebrow {
+  color:var(--accent);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+h1 {font-size:34px;margin:9px 0}
+h2 {font-size:21px}
+p {color:var(--muted);line-height:1.7}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:22px;
+  margin:20px 0;
+}
+.example {
+  background:#090e1b;
+  padding:16px;
+  border-radius:9px;
+  color:#b5aaff;
+  font-family:monospace;
+  line-height:1.8;
+  overflow-x:auto;
+}
+.editor {
+  background:#090e1b;
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+}
+.editor-head {
+  padding:12px 16px;
+  border-bottom:1px solid var(--border);
+  color:var(--muted);
+  font-size:12px;
+}
+textarea {
+  display:block;
+  width:100%;
+  min-height:115px;
+  resize:vertical;
+  background:transparent;
+  color:#a9c7ff;
+  border:0;
+  outline:none;
+  padding:17px;
+  font:15px/1.6 monospace;
+}
+button.run {
+  background:var(--accent);
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:11px 20px;
+  cursor:pointer;
+  font-weight:bold;
+  margin-top:12px;
+}
+button.run:hover {filter:brightness(1.15)}
+.result {
+  margin-top:15px;
+  overflow-x:auto;
+}
+table {
+  border-collapse:collapse;
+  width:100%;
+  font-size:14px;
+}
+th,td {
+  text-align:left;
+  padding:11px 14px;
+  border-bottom:1px solid var(--border);
+}
+th {color:var(--accent);background:#1b2740}
+td {color:#d5def0}
+.message {color:var(--green);margin-top:12px;font-size:14px}
+.error {color:#ff8585}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:13px;
+}
+.stat {
+  background:var(--panel2);
+  padding:17px;
+  border-radius:10px;
+}
+.stat strong {font-size:24px;color:var(--accent)}
+.small {font-size:12px;color:var(--muted)}
+.task {border-left:3px solid var(--green)}
+footer {
+  color:var(--muted);
+  text-align:center;
+  padding:30px;
+  border-top:1px solid var(--border);
+  font-size:12px;
+}
+@media(max-width:700px) {
+  .layout {grid-template-columns:1fr}
+  aside {
+    border-right:0;
+    border-bottom:1px solid var(--border);
+    padding:12px;
+  }
+  aside h3 {display:none}
+  .lesson {
+    display:inline-block;
+    width:auto;
+    padding:10px;
+  }
+  main {padding:25px 16px}
+  h1 {font-size:27px}
+}
+</style>
 </head>
 <body>
 
-    <h1>Hallo Welt!</h1>
-    <p>Das ist meine erste Website!</p>
+<header>
+  <div class="logo">SQL<span>Academy</span></div>
+  <div class="tag">● INTERACTIVE LEARNING</div>
+</header>
 
+<div class="layout">
+<aside>
+  <h3>GRUNDLAGEN</h3>
+  <button class="lesson active" onclick="showLesson(0)">01 · Was ist SQL?</button>
+  <button class="lesson" onclick="showLesson(1)">02 · SELECT</button>
+  <button class="lesson" onclick="showLesson(2)">03 · WHERE</button>
+  <button class="lesson" onclick="showLesson(3)">04 · ORDER BY</button>
+  <button class="lesson" onclick="showLesson(4)">05 · LIMIT</button>
+  <h3>ÜBEN</h3>
+  <button class="lesson" onclick="showLesson(5)">06 · Deine erste Aufgabe</button>
+  <button class="lesson" onclick="showLesson(6)">07 · Herausforderung</button>
+</aside>
+
+<main>
+  <div class="eyebrow">LEARN DATABASES</div>
+  <h1 id="title">Willkommen bei SQL Academy.</h1>
+  <p id="description">
+    Lerne SQL Schritt für Schritt. Schreibe eigene Abfragen,
+    führe sie aus und entdecke, wie Datenbanken funktionieren.
+  </p>
+
+  <div class="grid">
+    <div class="stat"><strong>07</strong><div class="small">Lektionen</div></div>
+    <div class="stat"><strong>SQL</strong><div class="small">Sprache</div></div>
+    <div class="stat"><strong>∞</strong><div class="small">Möglichkeiten</div></div>
+  </div>
+
+  <section class="card">
+    <h2 id="lessonHeading">01 · Was ist SQL?</h2>
+    <div id="lessonText">
+      SQL steht für Structured Query Language.
+      Mit SQL kannst du mit relationalen Datenbanken arbeiten.
+      Du kannst Daten abfragen, sortieren, hinzufügen und verändern.
+      <br><br>
+      Eine Datenbank besteht häufig aus Tabellen.
+      Eine Tabelle enthält Zeilen und Spalten – ähnlich wie eine
+      Tabelle in Excel.
+    </div>
+    <div id="exampleBox" class="example">
+      SELECT * FROM users;
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>⌨ SQL Playground</h2>
+    <p>Schreibe eine SQL-Abfrage und probiere sie direkt aus.</p>
+    <div class="editor">
+      <div class="editor-head">● query.sql — DATABASE: academy</div>
+      <textarea id="query" spellcheck="false">SELECT * FROM users;</textarea>
+    </div>
+    <button class="run" onclick="executeSQL()">▶ Abfrage ausführen</button>
+    <div id="output" class="result"></div>
+  </section>
+
+  <section class="card task">
+    <h2>Deine Aufgabe</h2>
+    <p id="taskText">
+      Zeige alle Benutzer aus der Datenbank an.
+      Tipp: Du brauchst SELECT und FROM.
+    </p>
+    <button class="run" onclick="checkTask()">Aufgabe überprüfen</button>
+    <div id="taskFeedback"></div>
+  </section>
+
+  <section class="card">
+    <h2>Verfügbare Tabellen</h2>
+    <p>Diese Daten kannst du in deinen Abfragen verwenden.</p>
+    <div class="grid">
+      <div class="stat">
+        <strong>users</strong>
+        <p class="small">id, name, age, city</p>
+      </div>
+      <div class="stat">
+        <strong>products</strong>
+        <p class="small">id, name, price, category</p>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<footer>
+  SQL Academy · Eine interaktive Lernplattform · Version 1.0
+</footer>
+
+<script>
+const databases = {
+  users: [
+    {id:1,name:"Leon",age:14,city:"Gilching"},
+    {id:2,name:"Mia",age:16,city:"München"},
+    {id:3,name:"Tom",age:15,city:"Augsburg"},
+    {id:4,name:"Anna",age:17,city:"München"},
+    {id:5,name:"Max",age:13,city:"Starnberg"}
+  ],
+  products: [
+    {id:1,name:"Laptop",price:899,category:"Technik"},
+    {id:2,name:"Maus",price:29,category:"Technik"},
+    {id:3,name:"Buch",price:15,category:"Bildung"},
+    {id:4,name:"Tastatur",price:65,category:"Technik"},
+    {id:5,name:"Heft",price:3,category:"Bildung"}
+  ]
+};
+
+const lessons = [
+  {
+    title:"01 · Was ist SQL?",
+    description:"Lerne die Grundlagen relationaler Datenbanken.",
+    text:"SQL steht für Structured Query Language. Mit SQL kannst du mit relationalen Datenbanken arbeiten. Du kannst Daten abfragen, sortieren, hinzufügen und verändern. Eine Datenbank besteht häufig aus Tabellen mit Zeilen und Spalten.",
+    example:"SELECT * FROM users;",
+    task:"Zeige alle Benutzer aus der Datenbank an.",
+    answer:/SELECT\s+\*\s+FROM\s+users/i
+  },
+  {
+    title:"02 · SELECT",
+    description:"Wähle gezielt die Daten aus, die dich interessieren.",
+    text:"SELECT bestimmt, welche Spalten du sehen möchtest. Mit einem Stern (*) wählst du alle Spalten aus. Du kannst aber auch einzelne Spalten angeben.",
+    example:"SELECT name, age FROM users;",
+    task:"Zeige nur die Namen aller Benutzer an.",
+    answer:/SELECT\s+name\s+FROM\s+users/i
+  },
+  {
+    title:"03 · WHERE",
+    description:"Finde genau die Datensätze, die du suchst.",
+    text:"Mit WHERE kannst du Bedingungen festlegen. Nur Zeilen, die deine Bedingung erfüllen, werden angezeigt. Beispiele sind =, >, < und !=.",
+    example:"SELECT * FROM users WHERE age > 14;",
+    task:"Zeige alle Benutzer an, die älter als 14 sind.",
+    answer:/SELECT\s+\*\s+FROM\s+users\s+WHERE\s+age\s*>\s*14/i
+  },
+  {
+    title:"04 · ORDER BY",
+    description:"Sortiere deine Daten.",
+    text:"ORDER BY sortiert die Ergebnisse nach einer Spalte. ASC bedeutet aufsteigend, DESC bedeutet absteigend.",
+    example:"SELECT * FROM users ORDER BY age DESC;",
+    task:"Zeige alle Benutzer an, sortiert nach ihrem Alter (absteigend).",
+    answer:/SELECT\s+\*\s+FROM\s+users\s+ORDER\s+BY\s+age\s+DESC/i
+  },
+  {
+    title:"05 · LIMIT",
+    description:"Begrenze die Anzahl deiner Ergebnisse.",
+    text:"Mit LIMIT bestimmst du, wie viele Zeilen maximal zurückgegeben werden. Das ist besonders bei großen Datenbanken praktisch.",
+    example:"SELECT * FROM users LIMIT 3;",
+    task:"Zeige nur die ersten zwei Benutzer an.",
+    answer:/SELECT\s+\*\s+FROM\s+users\s+LIMIT\s+2/i
+  },
+  {
+    title:"06 · Deine erste Aufgabe",
+    description:"Jetzt kombinieren wir mehrere SQL-Befehle.",
+    text:"Du kannst mehrere SQL-Klauseln kombinieren. Die Reihenfolge ist wichtig: SELECT, FROM, WHERE, ORDER BY und LIMIT.",
+    example:"SELECT * FROM users WHERE age > 14 ORDER BY age DESC;",
+    task:"Finde alle Benutzer über 14 und sortiere sie nach Alter absteigend.",
+    answer:/SELECT\s+\*\s+FROM\s+users\s+WHERE\s+age\s*>\s*14\s+ORDER\s+BY\s+age\s+DESC/i
+  },
+  {
+    title:"07 · Herausforderung",
+    description:"Eine kleine Herausforderung zum Abschluss.",
+    text:"Du kennst jetzt SELECT, WHERE, ORDER BY und LIMIT. Versuche, diese Befehle selbstständig zu kombinieren.",
+    example:"SELECT name, price FROM products WHERE price < 100 ORDER BY price ASC;",
+    task:"Zeige die Namen aller Produkte unter 100 Euro, sortiert nach Preis aufsteigend.",
+    answer:/SELECT\s+name\s*,\s*price\s+FROM\s+products\s+WHERE\s+price\s*<\s*100\s+ORDER\s+BY\s+price\s+ASC/i
+  }
+];
+
+let currentLesson = 0;
+
+function showLesson(index) {
+  currentLesson = index;
+  const l = lessons[index];
+
+  document.getElementById("title").textContent = l.title;
+  document.getElementById("description").textContent = l.description;
+  document.getElementById("lessonHeading").textContent = l.title;
+  document.getElementById("lessonText").textContent = l.text;
+  document.getElementById("exampleBox").textContent = l.example;
+  document.getElementById("taskText").textContent = l.task;
+  document.getElementById("query").value = l.example;
+  document.getElementById("output").innerHTML = "";
+  document.getElementById("taskFeedback").innerHTML = "";
+
+  document.querySelectorAll(".lesson").forEach((b,i) => {
+    b.classList.toggle("active",i===index);
+  });
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function executeSQL() {
+  const query = document.getElementById("query").value.trim();
+  const output = document.getElementById("output");
+
+  try {
+    const result = runQuery(query);
+    if (!result.columns.length) throw Error("Keine Spalten gefunden.");
+
+    let html = `<div class="message">✓ ${result.rows.length} Ergebnisse gefunden</div>`;
+    html += "<table><thead><tr>";
+    result.columns.forEach(c => html += `<th>${escapeHTML(c)}</th>`);
+    html += "</tr></thead><tbody>";
+
+    result.rows.forEach(row => {
+      html += "<tr>";
+      result.columns.forEach(c => {
+        html += `<td>${escapeHTML(String(row[c] ?? ""))}</td>`;
+      });
+      html += "</tr>";
+    });
+
+    html += "</tbody></table>";
+    output.innerHTML = html;
+  } catch(e) {
+    output.innerHTML = `<p class="error">✕ ${escapeHTML(e.message)}</p>`;
+  }
+}
+
+function runQuery(query) {
+  query = query.replace(/;\s*$/,"").trim();
+
+  const match = query.match(
+    /^SELECT\s+(.+?)\s+FROM\s+(\w+)(?:\s+WHERE\s+(\w+)\s*(=|!=|<>|>=|<=|>|<)\s*('[^']*'|"[^"]*"|\d+(?:\.\d+)?))?(?:\s+ORDER\s+BY\s+(\w+)(?:\s+(ASC|DESC))?)?(?:\s+LIMIT\s+(\d+))?$/i
+  );
+
+  if (!match) {
+    throw Error("Ungültige Abfrage. Unterstützt werden SELECT, FROM, WHERE, ORDER BY und LIMIT.");
+  }
+
+  let [, fields, table, whereCol, operator, whereVal, orderCol, direction, limit] = match;
+  table = table.toLowerCase();
+
+  if (!databases[table]) throw Error("Tabelle '" + table + "' existiert nicht.");
+
+  let rows = [...databases[table]];
+  const available = Object.keys(rows[0]);
+
+  if (whereCol) {
+    if (!available.includes(whereCol)) throw Error("Spalte '" + whereCol + "' existiert nicht.");
+    let val = whereVal.replace(/^['"]|['"]$/g,"");
+    if (!isNaN(Number(val)) && val !== "") val = Number(val);
+
+    rows = rows.filter(row => {
+      const a = row[whereCol];
+      switch(operator) {
+        case "=": return a == val;
+        case "!=":
+        case "<>": return a != val;
+        case ">": return a > val;
+        case "<": return a < val;
+        case ">=": return a >= val;
+        case "<=": return a <= val;
+      }
+    });
+  }
+
+  if (orderCol) {
+    if (!available.includes(orderCol)) throw Error("Spalte '" + orderCol + "' existiert nicht.");
+    rows.sort((a,b) => {
+      const result = a[orderCol] > b[orderCol] ? 1 :
+                     a[orderCol] < b[orderCol] ? -1 : 0;
+      return direction?.toUpperCase() === "DESC" ? -result : result;
+    });
+  }
+
+  if (limit) rows = rows.slice(0,Number(limit));
+
+  const columns = fields.trim() === "*"
+    ? available
+    : fields.split(",").map(x => x.trim());
+
+  columns.forEach(c => {
+    if (!available.includes(c)) throw Error("Spalte '" + c + "' existiert nicht.");
+  });
+
+  return {
+    columns,
+    rows: rows.map(row => Object.fromEntries(columns.map(c => [c,row[c]])))
+  };
+}
+
+function checkTask() {
+  const query = document.getElementById("query").value.trim();
+  const feedback = document.getElementById("taskFeedback");
+  const answer = lessons[currentLesson].answer;
+
+  if (answer.test(query.replace(/;\s*$/,""))) {
+    feedback.innerHTML = '<p class="message">✓ Richtig! Sehr gut gemacht! Du hast die Aufgabe gelöst.</p>';
+  } else {
+    feedback.innerHTML = '<p class="error">Noch nicht ganz! Überprüfe deine Abfrage und versuche es erneut.</p>';
+  }
+}
+
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+</script>
 </body>
 </html>
